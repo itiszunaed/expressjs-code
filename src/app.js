@@ -13,14 +13,18 @@ app.use(
   cors({
     origin: process.env.CORS_ORIGIN || "http://localhost:5173",
     credentials: true,
-    methods: ["GET", "PUT", "POST", "PATCH", "DELETE", "OPTIONS"],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
 
+// import modules
+import healthCheck from './routes/healthCheck.routes.js'
+
+app.use("/api/v1/healthcheck", healthCheck)  // http://localhost:8000/api/v1/healthcheck/
+
 app.get("/", (req, res) => {
-  res.send("Testing app.");
+  res.send("Testing app");
 });
 
 export default app;
-
